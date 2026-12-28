@@ -232,6 +232,57 @@
         }
       }
     },
+    "/logout/backchannel": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "logout_token": {
+                    "type": "string"
+                  }
+                }
+              },
+              "encoding": {
+                "logout_token": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v3/autotagging": {
       "post": {
         "tags": [
@@ -9251,6 +9302,10 @@
             "type": "string",
             "nullable": true
           },
+          "oidcProviderName": {
+            "type": "string",
+            "nullable": true
+          },
           "logLevel": {
             "type": "string",
             "nullable": true
@@ -9593,6 +9648,10 @@
             "format": "int32"
           },
           "youTubeTrailerId": {
+            "type": "string",
+            "nullable": true
+          },
+          "wikidataId": {
             "type": "string",
             "nullable": true
           },
@@ -11005,6 +11064,10 @@
             "type": "string",
             "nullable": true
           },
+          "wikidataId": {
+            "type": "string",
+            "nullable": true
+          },
           "studio": {
             "type": "string",
             "nullable": true
@@ -11133,6 +11196,10 @@
             "format": "int32"
           },
           "youTubeTrailerId": {
+            "type": "string",
+            "nullable": true
+          },
+          "wikidataId": {
             "type": "string",
             "nullable": true
           },
